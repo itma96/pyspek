@@ -1,0 +1,52 @@
+[project]
+name = "pyspek"
+version = "0.1.0"
+description = "Acoustic spectrum analyzer that receives audio files or streams, applies various signal processing algorithms and offers real-time visualizations."
+authors = [
+    {name = "Andrei Ionescu-Tautu"}
+]
+readme = "README.md"
+requires-python = ">=3.10,<4.0"
+dependencies = [
+    "fastapi (>=0.116.0,<0.117.0)",
+    "uvicorn (>=0.35.0,<0.36.0)",
+    "numpy (>=1.26,<2.0)",
+    "python-multipart (>=0.0.20,<0.0.21)",
+    "pymongo[asyncio] (>=4.13.2,<5.0.0)",
+    "pymango (>=0.1.1,<0.2.0)",
+    "aioboto3 (>=15.0.0,<16.0.0)",
+    "celery (>=5.5.3,<6.0.0)",
+    "redis (>=6.2.0,<7.0.0)",
+    "scipy (>=1.11.0,<1.12.0)",
+    "librosa (>=0.11.0,<0.12.0)",
+    "matplotlib (>=3.10.3,<4.0.0)",
+]
+
+[tool.poetry]
+packages = [
+  { include = "pyspek", from = "src" }
+]
+
+[tool.coverage.run]
+branch = true
+source = ["src/pyspek"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.pytest]
+testpaths = ["tests"]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.4.1"
+pytest-asyncio = "^1.0.0"
+pytest-tcpclient = "^0.7.14"
+coverage = "^7.9.2"
+httpx = "^0.28.1"
+autopep8 = "^2.3.2"
+debugpy = "^1.8.15"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
